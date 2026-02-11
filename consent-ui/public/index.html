@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Consent Dashboard</title>
+</head>
+<body>
+  <h1>Consent Dashboard</h1>
+
+  <h3>Grant Consent</h3>
+  <input id="gid" placeholder="Consent ID">
+  <input id="guser" placeholder="User">
+  <input id="gpurpose" placeholder="Purpose">
+  <button onclick="grant()">Grant</button>
+
+  <h3>Revoke Consent</h3>
+  <input id="rid" placeholder="Consent ID">
+  <button onclick="revoke()">Revoke</button>
+
+  <h3>Query Consent</h3>
+  <input id="qid" placeholder="Consent ID">
+  <button onclick="query()">Query</button>
+
+  <pre id="output"></pre>
+
+<script>
+async function grant() {
+  const r = await fetch('/grant', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      id: gid.value,
+      user: guser.value,
+      purpose: gpurpose.value
+    })
+  });
+  output.innerText = JSON.stringify(await r.json(), null, 2);
+}
+
+async function revoke() {
+  const r = await fetch('/revoke', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ id: rid.value })
+  });
+  output.innerText = JSON.stringify(await r.json(), null, 2);
+}
+
+async function query() {
+  const r = await fetch('/' + qid.value);
+  output.innerText = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+
+</body>
+</html>
